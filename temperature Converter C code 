@@ -1,0 +1,127 @@
+/*
+ * Temperature Converter (Celsius - Fahrenheit)
+ * Concepts: if-else, loops, functions, type conversion, input checking
+ */
+#include <stdio.h>
+#include <stdlib.h>
+
+#define ABS_ZERO_C (-273.15f)   /* lowest possible temperature */
+#define ABS_ZERO_F (-459.67f)
+
+/* function prototypes */
+float toFahrenheit(float c);
+float toCelsius(float f);
+float readNumber(void);
+void showCategory(float c);
+void convertCelsius(void);
+void convertFahrenheit(void);
+void showTable(void);
+
+/* F = C x 9/5 + 32 */
+float toFahrenheit(float c)
+{
+    return c * 9.0f / 5.0f + 32.0f;
+}
+
+/* C = (F - 32) x 5/9 */
+float toCelsius(float f)
+{
+    return (f - 32.0f) * 5.0f / 9.0f;
+}
+
+/* read a number; ask again if the input is not a number */
+float readNumber(void)
+{
+    float value;
+    int result, ch;
+
+    while ((result = scanf("%f", &value)) != 1) {
+        if (result == EOF)
+            exit(0);
+        while ((ch = getchar()) != '\n' && ch != EOF)
+            ;                       /* discard the wrong input */
+        printf("Invalid input. Enter a number: ");
+    }
+    return value;
+}
+
+/* describe the temperature using an else-if ladder */
+void showCategory(float c)
+{
+    if (c <= 0.0f)
+        printf("Category: Freezing\n");
+    else if (c < 20.0f)
+        printf("Category: Cold\n");
+    else if (c < 30.0f)
+        printf("Category: Pleasant\n");
+    else
+        printf("Category: Hot\n");
+}
+
+void convertCelsius(void)
+{
+    float c;
+
+    printf("Enter temperature in Celsius: ");
+    c = readNumber();
+    if (c < ABS_ZERO_C) {
+        printf("Error: below absolute zero (-273.15 C).\n");
+    } else {
+        printf("%.2f C = %.2f F\n", c, toFahrenheit(c));
+        showCategory(c);
+    }
+}
+
+void convertFahrenheit(void)
+{
+    float f, c;
+
+    printf("Enter temperature in Fahrenheit: ");
+    f = readNumber();
+    if (f < ABS_ZERO_F) {
+        printf("Error: below absolute zero (-459.67 F).\n");
+    } else {
+        c = toCelsius(f);
+        printf("%.2f F = %.2f C\n", f, c);
+        showCategory(c);
+    }
+}
+
+/* table from 0 C to 100 C in steps of 20 */
+void showTable(void)
+{
+    int c;
+
+    printf("\nCelsius    Fahrenheit\n");
+    printf("---------------------\n");
+    for (c = 0; c <= 100; c += 20)
+        printf("%7d    %10.2f\n", c, toFahrenheit((float)c)); /* int to float */
+}
+
+int main(void)
+{
+    int choice;
+
+    do {
+        printf("\n===== TEMPERATURE CONVERTER =====\n");
+        printf("1. Celsius to Fahrenheit\n");
+        printf("2. Fahrenheit to Celsius\n");
+        printf("3. Conversion table\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        choice = (int)readNumber();   /* float to int */
+
+        if (choice == 1)
+            convertCelsius();
+        else if (choice == 2)
+            convertFahrenheit();
+        else if (choice == 3)
+            showTable();
+        else if (choice == 4)
+            printf("Thank you.\n");
+        else
+            printf("Invalid choice. Try again.\n");
+    } while (choice != 4);
+
+    return 0;
+}
